@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CA SIR & Associates</title>
+  <link rel="stylesheet"  href="style.css" >
+</head>
+<body>
+
+  <nav>
+    <div class="navbar">
+      <!-- Logo on Left -->
+      <div class="logo">
+        <img src="https://via.placeholder.com/40x40?text=LOGO" alt="Logo">
+        <span>CA SIR & Associate</span>
+      </div>
+
+      <!-- Toggle Button -->
+      <div class="toggle-btn" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Navigation Menu on Right -->
+      <ul class="menu" id="menu">
+        <li><a href="./index.html">Home</a></li>
+
+        <li class="has-submenu">
+          <a href="./OurServices.html">Our Services</a>
+          <ul class="submenu">
+            <li><a href="./Audit_Accounting_Assurance.html">Audit Accounting Assurance</a></li>
+            <li><a href="./Taxation_Legal_Advisory.html">Taxation Legal Advisory</a></li>
+            <li><a href="./Corporate_Secretarial_Practice.html">Corporate Secretarial Practice</a></li>
+          </ul>
+        </li>
+
+        <li><a href="./About.html">Our Team</a></li>
+        <li><a href="./Clientele.html">Clientele</a></li>
+        <li><a href="./Galler.html">Gallery</a></li>
+
+      
+        <li class="has-submenu">
+          <a href="#">Knowledge Base</a>
+          <ul class="submenu">
+             <li class="has-submenu">
+              <a href="#">Calculator</a>
+              <ul class="submenu">
+                <li><a href="./Tax_Calculator.Html">Tax_calculator</a></li>
+                <li><a href="./TDS_Calculator.html">TDS Calculator</a></li>
+                <li><a href="./HRA_Calculator.html">HRA Calculator</a></li>
+                <li><a href="./EMI_Calculator.Html">EMI Calculator</a></li>
+                <li><a href="./Home_loan Calculator.html">Home_loan Calculator</a></li>
+                <li><a href="./Rera_Calculator.html">RERA Calculator</a></li>
+                <li><a href="./Gst_calculator.html">GST Calculator</a></li>
+                <li><a href="./AutoLoan_Calculator.html">AutoLoan_Calculator</a></li>
+              </ul>
+            </li>
+            <li class="has-submenu">
+              <a href="#">Blog Posts</a>
+              <ul class="submenu">
+                <li><a href="#">Tax Blogs</a></li>
+                <li><a href="#">Finance Blogs</a></li>
+              </ul>
+            </li>
+
+        <li><a href="./Careers.html">Careers</a></li>
+        <li><a href="./Contact_us.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 🔻 Slider Section -->
+  <section class="slider-section">
+    <div class="slider-container">
+      <div class="slider" id="slider">
+        <img src="https://picsum.photos/id/1018/1600/600" alt="Slide 1">
+        <img src="https://picsum.photos/id/1015/1600/600" alt="Slide 2">
+        <img src="https://picsum.photos/id/1016/1600/600" alt="Slide 3">
+        <img src="https://picsum.photos/id/1019/1600/600" alt="Slide 4">
+      </div>
+
+      <!-- Arrows -->
+      <button class="arrow prev" onclick="moveSlide(-1)">❮</button>
+      <button class="arrow next" onclick="moveSlide(1)">❯</button>
+
+      <!-- Dots -->
+      <div class="dots">
+        <span onclick="currentSlide(0)" class="dot active"></span>
+        <span onclick="currentSlide(1)" class="dot"></span>
+        <span onclick="currentSlide(2)" class="dot"></span>
+        <span onclick="currentSlide(3)" class="dot"></span>
+      </div>
+    </div>
+  </section>
+  <!-- 🔺 End Slider Section -->
+   <!-- 🔻 Our Services Section -->
+<section class="services-section">
+  <h2>Our Services</h2>
+  <div class="services-grid">
+    <div class="service-box" onclick="location.href='income-tax.html'">
+      <h3>Income Tax Filing</h3>
+      <p>Quick and easy ITR filing for individuals and businesses.</p>
+    </div>
+    <div class="service-box" onclick="location.href='gst.html'">
+      <h3>GST Filing</h3>
+      <p>Monthly and annual GST filing with compliance support.</p>
+    </div>
+    <div class="service-box" onclick="location.href='tds.html'">
+      <h3>TDS Returns</h3>
+      <p>Accurate TDS calculation and timely return submissions.</p>
+    </div>
+    <div class="service-box" onclick="location.href='startup.html'">
+      <h3>Startup Consultancy</h3>
+      <p>Launch your startup with legal and financial guidance.</p>
+    </div>
+    <div class="service-box" onclick="location.href='registration.html'">
+      <h3>Company Registration</h3>
+      <p>Register a Pvt Ltd, LLP, or Firm with ease.</p>
+    </div>
+    <div class="service-box" onclick="location.href='fssai.html'">
+      <h3>FSSAI & Trade Licenses</h3>
+      <p>Apply for necessary licenses to operate your business legally.</p>
+    </div>
+    <div class="service-box" onclick="location.href='accounting.html'">
+      <h3>Accounting Services</h3>
+      <p>Professional bookkeeping and financial reporting.</p>
+    </div>
+  </div>
+</section>
+<!-- 🔺 End Our Services Section -->
+<!-- 🔻 Testimonial Section -->
+<section class="testimonial-section">
+  <h2>What Our Clients Say</h2>
+  <div class="testimonial-slider-container">
+    <div class="testimonial-slider" id="testimonialSlider">
+      <div class="testimonial-card">
+        <p>"Excellent service and prompt tax filing. Highly recommend!"</p>
+        <h4>- Rajesh Kumar</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"Their startup consultation helped us launch legally and efficiently."</p>
+        <h4>- Ananya Sharma</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"Professional, supportive and always on time with filings."</p>
+        <h4>- Vikram Mehta</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"Saved me from penalty by timely GST filing. Great experience!"</p>
+        <h4>- Nisha Jain</h4>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 🔺 End Testimonial Section -->
+
+<script src="script.js"></script>
+</body>
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <!-- Office Info -->
+      <div class="footer-section">
+        <h3>Kothapet Office:-</h3>
+        <p>
+          Pillar No.1635, Nikitha Homes 1st Floor, GreenHills Colony Road, 4, Kothapet Rd,<br>
+           beside Ozone Hospital, near Victoria Memorial Metro Station, Hyderabad, Telangana 500102<br />
+          <strong>Phone:</strong> +91-9492484060
+        </p>
+              </div>
+
+      <div class="footer-section">
+        <h3>Ammerpet Office:-</h3>
+        <p>
+          12th Floor, Room, Vasavi MPM Grand, Metro Station, 1301/2, Besides, Ameerpet, Hyderabad, Telangana 500073
+        </p>
+        <p><strong>Contact No:</strong> +91 9492484060</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul>
+          <li><i class="fas fa-arrow-right"></i> <a href="./index.html">Home</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./About.html">Team</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./Careers.html">Career</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./Contact_us.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="footer-section">
+        <h3 class="footer-heading">Useful Links</h3>
+        <ul>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Income Tax Dept.</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Central Board of Excise & Customs</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">E-Tax Information Network</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Ministry of Corporate Affairs</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Employees Provident Fund</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="social-icons">
+          <a href="#"><i class="fab fa-twitter"></i>Twitter</a>
+          <a href="#"><i class="fab fa-facebook-f"></i>Facebook</a>
+          <a href="#"><i class="fab fa-linkedin-in"></i>Linkedin</a>
+        </div>
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; Copyright 2021. All Rights Reserved to <a href="#">www..org</a></p>
+      <p>Designed by <a href="#">ElevenTatics Pvt. Ltd.</a></p>
+    </div>
+
+    <!-- Back to Top Button -->
+    <a href="#top" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+  </footer>
+</html>

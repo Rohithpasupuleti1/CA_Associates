@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rera Calculator</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f3;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    input[type="date"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 25px;
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-radius: 5px;
+      font-size: 18px;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+
+</head>
+<body>
+    <nav>
+    <div class="navbar">
+      <!-- Logo on Left -->
+      <div class="logo">
+        <img src="https://via.placeholder.com/40x40?text=LOGO" alt="Logo">
+        <span>CA SIR & Associate</span>
+      </div>
+
+      <!-- Toggle Button -->
+      <div class="toggle-btn" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Navigation Menu on Right -->
+      <ul class="menu" id="menu">
+        <li><a href="./index.html">Home</a></li>
+
+        <li class="has-submenu">
+          <a href="./OurServices.html">Our Services</a>
+          <ul class="submenu">
+            <li><a href="./Audit_Accounting_Assurance.html">Audit Accounting Assurance</a></li>
+            <li><a href="#">Taxation Legal Advisory</a></li>
+            <li><a href="#">Corporate Secretarial Practice</a></li>
+          </ul>
+        </li>
+
+        <li><a href="./About.html">Our Team</a></li>
+        <li><a href="./Clientele.html">Clientele</a></li>
+        <li><a href="./Galler.html">Gallery</a></li>
+
+        <li class="has-submenu">
+          <a href="#">Knowledge Base</a>
+          <ul class="submenu">
+            <li><a href="#">FAQs</a></li>
+            <li class="has-submenu">
+              <a href="#">Blog Posts</a>
+              <ul class="submenu">
+                <li><a href="#">Tax Blogs</a></li>
+                <li><a href="#">Finance Blogs</a></li>
+              </ul>
+            </li>
+            <li><a href="#">Case Studies</a></li>
+          </ul>
+        </li>
+
+        <li><a href="./Careers.html">Careers</a></li>
+        <li><a href="./Contact_us.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container">
+  <h2>RERA Late Fee Calculator</h2>
+
+  <label for="completionDate">Date of Project Completion</label>
+  <input type="date" id="completionDate">
+
+  <label for="registrationDate">Date of RERA Registration</label>
+  <input type="date" id="registrationDate">
+
+  <label for="projectCost">Total Project Cost (₹)</label>
+  <input type="number" id="projectCost" placeholder="e.g. 5000000">
+
+  <label for="penaltyRate">Monthly Penalty Rate (%) <small>(Default: 2%)</small></label>
+  <input type="number" id="penaltyRate" placeholder="e.g. 2" value="2">
+
+  <button onclick="calculateRERAFee()">Calculate Late Fee</button>
+
+  <div class="result" id="result" style="display:none;"></div>
+  <div class="error" id="error"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <!-- Office Info -->
+      <div class="footer-section">
+        <h3>Kothapet Office:-</h3>
+        <p>
+          Pillar No.1635, Nikitha Homes 1st Floor, GreenHills Colony Road, 4, Kothapet Rd,<br>
+           beside Ozone Hospital, near Victoria Memorial Metro Station, Hyderabad, Telangana 500102<br />
+          <strong>Phone:</strong> +91-9492484060
+        </p>
+              </div>
+
+      <div class="footer-section">
+        <h3>Ammerpet Office:-</h3>
+        <p>
+          12th Floor, Room, Vasavi MPM Grand, Metro Station, 1301/2, Besides, Ameerpet, Hyderabad, Telangana 500073
+        </p>
+        <p><strong>Contact No:</strong> +91 9492484060</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul>
+          <li><i class="fas fa-arrow-right"></i> <a href="./index.html">Home</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./About.html">Team</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./Careers.html">Career</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./Contact_us.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="footer-section">
+        <h3 class="footer-heading">Useful Links</h3>
+        <ul>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Income Tax Dept.</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Central Board of Excise & Customs</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">E-Tax Information Network</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Ministry of Corporate Affairs</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Employees Provident Fund</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="social-icons">
+          <a href="#"><i class="fab fa-twitter"></i>Twitter</a>
+          <a href="#"><i class="fab fa-facebook-f"></i>Facebook</a>
+          <a href="#"><i class="fab fa-linkedin-in"></i>Linkedin</a>
+        </div>
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; Copyright 2021. All Rights Reserved to <a href="#">www..org</a></p>
+      <p>Designed by <a href="#">ElevenTatics Pvt. Ltd.</a></p>
+    </div>
+
+    <!-- Back to Top Button -->
+    <a href="#top" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+  </footer>
+</html>

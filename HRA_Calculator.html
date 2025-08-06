@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRA Calculator</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+  body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 1000px;
+      margin: auto;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    input[type="number"] {
+      width: 100px;
+      padding: 5px;
+    }
+    tfoot {
+      font-weight: bold;
+      background-color: #f9f9f9;
+    }
+    .center {
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 20px;
+      font-size: 16px;
+    }
+    </style>
+    
+</head>
+<body>
+    <nav>
+    <div class="navbar">
+      <!-- Logo on Left -->
+      <div class="logo">
+        <img src="https://via.placeholder.com/40x40?text=LOGO" alt="Logo">
+        <span>CA SIR & Associate</span>
+      </div>
+
+      <!-- Toggle Button -->
+      <div class="toggle-btn" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Navigation Menu on Right -->
+      <ul class="menu" id="menu">
+        <li><a href="./index.html">Home</a></li>
+
+        <li class="has-submenu">
+          <a href="./OurServices.html">Our Services</a>
+          <ul class="submenu">
+            <li><a href="./Audit_Accounting_Assurance.html">Audit Accounting Assurance</a></li>
+            <li><a href="#">Taxation Legal Advisory</a></li>
+            <li><a href="#">Corporate Secretarial Practice</a></li>
+          </ul>
+        </li>
+
+        <li><a href="./About.html">Our Team</a></li>
+        <li><a href="./Clientele.html">Clientele</a></li>
+        <li><a href="./Galler.html">Gallery</a></li>
+
+       
+        <li class="has-submenu">
+          <a href="#">Knowledge Base</a>
+          <ul class="submenu">
+             <li class="has-submenu">
+              <a href="#">Calculator</a>
+              <ul class="submenu">
+                <li><a href="./Tax_Calculator.Html">Tax_calculator</a></li>
+                <li><a href="./TDS_Calculator.html">TDS Calculator</a></li>
+                <li><a href="./HRA_Calculator.html">HRA Calculator</a></li>
+                <li><a href="./EMI_Calculator.Html">EMI Calculator</a></li>
+                <li><a href="./Home_loan Calculator.html">Home_loan Calculator</a></li>
+                <li><a href="./Rera_Calculator.html">RERA Calculator</a></li>
+                <li><a href="./Gst_calculator.html">GST Calculator</a></li>
+                <li><a href="./AutoLoan_Calculator.html">AutoLoan_Calculator</a></li>
+              </ul>
+            </li>
+            <li class="has-submenu">
+              <a href="#">Blog Posts</a>
+              <ul class="submenu">
+                <li><a href="#">Tax Blogs</a></li>
+                <li><a href="#">Finance Blogs</a></li>
+              </ul>
+            </li>
+
+        <li><a href="./Careers.html">Careers</a></li>
+        <li><a href="./Contact_us.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+  <h2 class="center">Monthly HRA Calculator (FY April–March)</h2>
+
+<table id="hraTable">
+  <thead>
+    <tr>
+      <th>Month</th>
+      <th>Basic Salary</th>
+      <th>HRA Received</th>
+      <th>Rent Paid</th>
+      <th>HRA Exempted</th>
+    </tr>
+  </thead>
+  <tbody id="hraBody">
+    <!-- Rows will be inserted by JS -->
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>Total</td>
+      <td id="totalSalary">0</td>
+      <td id="totalHRA">0</td>
+      <td id="totalRent">0</td>
+      <td id="totalExempted">0</td>
+    </tr>
+  </tfoot>
+</table>
+
+<div class="center">
+  <label>
+    <input type="checkbox" id="isMetro"> Metro City (50% of Salary)
+  </label><br>
+  <button onclick="calculateHRA()">Calculate HRA Exemptions</button>
+</div>
+
+<script src="script.js">
+  const months = [
+    "April", "May", "June", "July", "August", "September",
+    "October", "November", "December", "January", "February", "March"
+  ];
+
+  const tbody = document.getElementById("hraBody");
+
+  // Generate rows for each month
+  months.forEach((month, i) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${month}</td>
+      <td><input type="number" class="salary" value="0"></td>
+      <td><input type="number" class="hra" value="0"></td>
+      <td><input type="number" class="rent" value="0"></td>
+      <td class="exempted">0</td>
+    `;
+    tbody.appendChild(row);
+  });
+
+  function calculateHRA() {
+    const isMetro = document.getElementById("isMetro").checked;
+    const salaryInputs = document.querySelectorAll(".salary");
+    const hraInputs = document.querySelectorAll(".hra");
+    const rentInputs = document.querySelectorAll(".rent");
+    const exemptedCells = document.querySelectorAll(".exempted");
+
+    let totalSalary = 0, totalHRA = 0, totalRent = 0, totalExempted = 0;
+
+    for (let i = 0; i < 12; i++) {
+      const salary = parseFloat(salaryInputs[i].value) || 0;
+      const hra = parseFloat(hraInputs[i].value) || 0;
+      const rent = parseFloat(rentInputs[i].value) || 0;
+
+      const percent = isMetro ? 0.5 : 0.4;
+      const exempted = Math.min(
+        hra,
+        salary * percent,
+        rent - (0.1 * salary)
+      );
+
+      const hraExempted = exempted > 0 ? exempted : 0;
+
+      exemptedCells[i].textContent = hraExempted.toFixed(2);
+
+      totalSalary += salary;
+      totalHRA += hra;
+      totalRent += rent;
+      totalExempted += hraExempted;
+    }
+
+    document.getElementById("totalSalary").textContent = totalSalary.toFixed(2);
+    document.getElementById("totalHRA").textContent = totalHRA.toFixed(2);
+    document.getElementById("totalRent").textContent = totalRent.toFixed(2);
+    document.getElementById("totalExempted").textContent = totalExempted.toFixed(2);
+  }
+</script>
+</body>
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <!-- Office Info -->
+      <div class="footer-section">
+        <h3>Kothapet Office:-</h3>
+        <p>
+          Pillar No.1635, Nikitha Homes 1st Floor, GreenHills Colony Road, 4, Kothapet Rd,<br>
+           beside Ozone Hospital, near Victoria Memorial Metro Station, Hyderabad, Telangana 500102<br />
+          <strong>Phone:</strong> +91-9492484060
+        </p>
+              </div>
+
+      <div class="footer-section">
+        <h3>Ammerpet Office:-</h3>
+        <p>
+          12th Floor, Room, Vasavi MPM Grand, Metro Station, 1301/2, Besides, Ameerpet, Hyderabad, Telangana 500073
+        </p>
+        <p><strong>Contact No:</strong> +91 9492484060</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul>
+          <li><i class="fas fa-arrow-right"></i> <a href="./index.html">Home</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./About.html">Team</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./Careers.html">Career</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./Contact_us.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="footer-section">
+        <h3 class="footer-heading">Useful Links</h3>
+        <ul>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Income Tax Dept.</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Central Board of Excise & Customs</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">E-Tax Information Network</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Ministry of Corporate Affairs</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Employees Provident Fund</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="social-icons">
+          <a href="#"><i class="fab fa-twitter"></i>Twitter</a>
+          <a href="#"><i class="fab fa-facebook-f"></i>Facebook</a>
+          <a href="#"><i class="fab fa-linkedin-in"></i>Linkedin</a>
+        </div>
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; Copyright 2021. All Rights Reserved to <a href="#">www..org</a></p>
+      <p>Designed by <a href="#">ElevenTatics Pvt. Ltd.</a></p>
+    </div>
+
+    <!-- Back to Top Button -->
+    <a href="#top" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+  </footer>
+</html>

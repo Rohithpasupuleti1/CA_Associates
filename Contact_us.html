@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+    <nav>
+    <div class="navbar">
+      <!-- Logo on Left -->
+      <div class="logo">
+        <img src="https://via.placeholder.com/40x40?text=LOGO" alt="Logo">
+        <span>CA SIR & Associate</span>
+      </div>
+
+      <!-- Toggle Button -->
+      <div class="toggle-btn" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Navigation Menu on Right -->
+      <ul class="menu" id="menu">
+        <li><a href="./index.html">Home</a></li>
+
+        <li class="has-submenu">
+         <a href="./OurServices.html">Our Services</a>
+          <ul class="submenu">
+            <li><a href="./Audit_Accounting_Assurance.html">Audit Accounting Assurance</a></li>
+            <li><a href="#">Taxation Legal Advisory</a></li>
+            <li><a href="#">Corporate Secretarial Practice</a></li>
+          </ul>
+        </li>
+
+        <li><a href="./About.html">Our Team</a></li>
+        <li><a href="./Clientele.html">Clientele</a></li>
+        <li><a href="./Galler.html">Gallery</a></li>
+
+       
+        <li class="has-submenu">
+          <a href="#">Knowledge Base</a>
+          <ul class="submenu">
+             <li class="has-submenu">
+              <a href="#">Calculator</a>
+              <ul class="submenu">
+                <li><a href="./Tax_Calculator.Html">Tax_calculator</a></li>
+                <li><a href="./TDS_Calculator.html">TDS Calculator</a></li>
+                <li><a href="./HRA_Calculator.html">HRA Calculator</a></li>
+                <li><a href="./EMI_Calculator.Html">EMI Calculator</a></li>
+                <li><a href="./Home_loan Calculator.html">Home_loan Calculator</a></li>
+                <li><a href="./Rera_Calculator.html">RERA Calculator</a></li>
+                <li><a href="./Gst_calculator.html">GST Calculator</a></li>
+                <li><a href="./AutoLoan_Calculator.html">AutoLoan_Calculator</a></li>
+              </ul>
+            </li>
+            <li class="has-submenu">
+              <a href="#">Blog Posts</a>
+              <ul class="submenu">
+                <li><a href="#">Tax Blogs</a></li>
+                <li><a href="#">Finance Blogs</a></li>
+              </ul>
+            </li>
+
+        <li><a href="./Careers.html">Careers</a></li>
+        <li><a href="./Contact_us.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+    <div>
+    <h2 class="contact-heading">Get in Touch With Us</h2>
+</div>
+  <!-- ===== Contact Section ===== -->
+<section class="contact-section">
+  <div class="contact-container">
+    <!-- Left Side: Contact Details -->
+    <div class="contact-left">
+      <h2>Contact Us</h2>
+      <p><strong>Office Address:</strong></p>
+      <p>123 Financial Lane,<br>Hyderabad, Telangana - 500081<br>India</p>
+      <p><strong>Email:</strong> support@example.com</p>
+      <p><strong>Phone:</strong> +91 98765 43210</p>
+      <p><strong>Working Hours:</strong><br>Mon - Fri: 9:00 AM – 6:00 PM</p>
+    </div>
+
+    <!-- Right Side: Contact Form -->
+    <div class="contact-right">
+      <h2>Send a Message</h2>
+      <form onsubmit="submitForm(event)">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <input type="text" placeholder="Subject" />
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Map Section ===== -->
+<!-- 🔻 Map Section -->
+<section class="map-section">
+  <h2>Find Us on Map</h2>
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60904.553633811505!2d78.36897954863277!3d17.43410840000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91a4bd2d6e73%3A0xf016fab963917fda!2sCA%20S%20I%20R%20%26%20COMPANY%20%3B%20Chartered%20Accountants!5e0!3m2!1ste!2sin!4v1754409568637!5m2!1ste!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+    <button class="map-btn" onclick="window.open('https://www.google.com/maps/place/Ammerpet,+Hyderabad', '_blank')">
+      View on Google Maps
+    </button>
+  </div>
+</section>
+<!-- 🔺 End Map Section -->
+
+<!-- 🔻 Map Section -->
+<section class="map-section">
+  <h2>Find Us on Map</h2>
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60928.350891489456!2d78.47330584863282!3d17.362677700000024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99d29c707edb%3A0x4eb2cfe217a80e94!2sM%2Fs%20S%20I%20R%20%26%20COMPANY%20%3B%20Chartered%20Accountants!5e0!3m2!1ste!2sin!4v1754409715451!5m2!1ste!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <button class="map-btn" onclick="window.open('https://www.google.com/maps/place/Kothapet,+Hyderabad', '_blank')">
+      View on Google Maps
+    </button>
+  </div>
+</section>
+<!-- 🔺 End Map Section -->
+     
+<script src="script.js"></script>
+</body>
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <!-- Office Info -->
+      <div class="footer-section">
+        <h3>Kothapet Office:-</h3>
+        <p>
+          Pillar No.1635, Nikitha Homes 1st Floor, GreenHills Colony Road, 4, Kothapet Rd,<br>
+           beside Ozone Hospital, near Victoria Memorial Metro Station, Hyderabad, Telangana 500102<br />
+          <strong>Phone:</strong> +91-9492484060
+        </p>
+              </div>
+
+      <div class="footer-section">
+        <h3>Ammerpet Office:-</h3>
+        <p>
+          12th Floor, Room, Vasavi MPM Grand, Metro Station, 1301/2, Besides, Ameerpet, Hyderabad, Telangana 500073
+        </p>
+        <p><strong>Contact No:</strong> +91 9492484060</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul>
+          <li><i class="fas fa-arrow-right"></i> <a href="./index.html">Home</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./About.html">Team</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./Careers.html">Career</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="./Contact_us.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="footer-section">
+        <h3 class="footer-heading">Useful Links</h3>
+        <ul>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Income Tax Dept.</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Central Board of Excise & Customs</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">E-Tax Information Network</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Ministry of Corporate Affairs</a></li>
+          <li><i class="fas fa-arrow-right"></i> <a href="#">Employees Provident Fund</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="social-icons">
+          <a href="#"><i class="fab fa-twitter"></i>Twitter</a>
+          <a href="#"><i class="fab fa-facebook-f"></i>Facebook</a>
+          <a href="#"><i class="fab fa-linkedin-in"></i>Linkedin</a>
+        </div>
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; Copyright 2021. All Rights Reserved to <a href="#">www..org</a></p>
+      <p>Designed by <a href="#">ElevenTatics Pvt. Ltd.</a></p>
+    </div>
+
+    <!-- Back to Top Button -->
+    <a href="#top" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+  </footer>
+</body>
+</html>
